@@ -11,7 +11,7 @@ const route = require('./routes/index');
 route(app);
 //Connect DB
 const db = require('./config/db/index');
-db.connect();
+await db.connect();
 
 app.get('/', (req,res) => res.json({text:"Sever Okay Not Like You !"}));
 console.log("Connected To DB 3!");
