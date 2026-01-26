@@ -1,15 +1,18 @@
-const mongoose = require("mongoose");
+const mongoose = require('mongoose');
+const dotenv = require('dotenv');
+dotenv.config();
 
-let isConnected = false;
+async function connect(){
+    try {
+        await mongoose.connect(process.env.MONGODB_URL, {
+            serverSelectionTimeoutMS: 2000
+        });
 
-const connectDB = async () => {
-  if (isConnected) {
-    return;
-  }
+        console.log("Connected To DB !");
 
-  await mongoose.connect(process.env.MONGO_URI);
-  isConnected = true;
-  console.log("Connected To DB !");
-};
+    } catch (error) {
+        console.log("Connected Failed", error);
+    }
+}
 
-module.exports = connectDB;
+module.exports = {connect};
