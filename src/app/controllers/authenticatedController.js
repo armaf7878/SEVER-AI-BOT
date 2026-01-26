@@ -15,10 +15,16 @@ class authenticatedController{
             filename:req.file.originalname,
             contentType: req.file.mimetype
         });
+        let response
+        try {
+            const response1 =  await axios.post('https://062c6m3q-8000.asse.devtunnels.ms/micro-service/embedding', form, {headers: form.getHeaders()});
+            response = response1
+        } catch (error) {
+            return res.json({error: "Không phát hiện khuôn mặt người !"})
+        }
+        
 
-        const response = await axios.post('https://062c6m3q-8000.asse.devtunnels.ms/micro-service/embedding', form, {headers: form.getHeaders()});
-
-        console.log(response.data);
+        
         const result = await User.aggregate([
             {
                 $vectorSearch:{
@@ -39,7 +45,7 @@ class authenticatedController{
         ]);
 
         if (result.length === 0 || result[0].score < 0.65) {
-            return res.status(401).json({ error: "No face matched" });
+            return res.status(401).json({ error: "Không có khuôn mặt khớp" });
         }
 
         return res.json({matchedUser: result[0], similarity :  result[0].score})
