@@ -9,8 +9,7 @@ app.use(express.json());
 //Connect DB
 const connectDB = require("./config/db/index");
 app.use(async (req, res, next) => {
-  await connectDB(); // ✅ chỉ connect khi có request
-  next();
+  await connectDB(); 
 });
 //Route Init
 const route = require('./routes/index');

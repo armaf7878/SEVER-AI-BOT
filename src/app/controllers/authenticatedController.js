@@ -18,6 +18,7 @@ class authenticatedController{
 
         const response = await axios.post('https://062c6m3q-8000.asse.devtunnels.ms/micro-service/embedding', form, {headers: form.getHeaders()});
 
+        console.log(response.data);
         const result = await User.aggregate([
             {
                 $vectorSearch:{
