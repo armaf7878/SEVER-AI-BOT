@@ -20,9 +20,15 @@ const User = new Schema({
         model:{
             type: String,
             default: 'arcface-r100'
+        },
+        dimension:{
+            type: Number,
+            required: true
         }
     },
     
 }, {
     timestamps: true
-})
+});
+
+module.exports = mongoose.model("User", User);
