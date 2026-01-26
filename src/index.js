@@ -15,5 +15,5 @@ route(app);
 
 
 app.get('/', (req,res) => res.json({text:"Sever Okay Not Like You !"}));
-app.listen(port, () => console.log(`App Listening At http://127.0.0.1:${port}`));
+module.exports = app;
 
