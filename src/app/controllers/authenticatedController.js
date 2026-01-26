@@ -1,7 +1,9 @@
 
 class authenticatedController{
     //[POST] - /authenticated/owner
-    Owner(req, res){
-        req.body.embedding
+    owner(req, res){
+        return res.json({message: "Checking Embedding..."});
     }
 }
+
+module.exports = new authenticatedController();

@@ -3,6 +3,8 @@ const app = express();
 const port = 8000
 const dotenv = require('dotenv');
 
+//Parse Json 
+app.use(express.json());
 //Env config
 dotenv.config();
 //Parse json

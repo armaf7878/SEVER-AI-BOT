@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const authenticatedController = require('../app/controllers/authenticatedController');
-router.post('/owner', authenticatedController.Owner())
+
+router.get('/owner', authenticatedController.owner)
 
 module.exports = router
