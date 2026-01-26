@@ -7,8 +7,11 @@ dotenv.config();
 //Parse json
 app.use(express.json());
 //Connect DB
-const db = require('./config/db');
-db.connect();
+const connectDB = require("./config/db/index");
+app.use(async (req, res, next) => {
+  await connectDB(); // ✅ chỉ connect khi có request
+  next();
+});
 //Route Init
 const route = require('./routes/index');
 route(app);
