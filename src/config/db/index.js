@@ -9,6 +9,8 @@ async function connect(){
         });
 
         console.log("Connected To DB !");
+        next();
+        console.log("Connected To DB 2!");
     } catch (error) {
         console.log("Connected Failed", error);
     }
