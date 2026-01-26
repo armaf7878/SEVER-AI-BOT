@@ -7,7 +7,7 @@ const connectDB = async () => {
     return;
   }
 
-  await mongoose.connect(process.env.MONGO_URI);
+  await mongoose.connect(process.env.MONGODB_URL);
   isConnected = true;
   console.log("Connected To DB !");
 };
