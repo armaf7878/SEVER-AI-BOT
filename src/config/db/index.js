@@ -7,9 +7,7 @@ async function connect(){
         await mongoose.connect(process.env.MONGODB_URL, {
             serverSelectionTimeoutMS: 2000
         });
-
         console.log("Connected To DB !");
-
     } catch (error) {
         console.log("Connected Failed", error);
     }

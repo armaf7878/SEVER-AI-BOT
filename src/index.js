@@ -7,7 +7,7 @@ dotenv.config();
 //Parse json
 app.use(express.json());
 //Connect DB
-const db = require('./config/db/index');
+const db = require('./config/db');
 db.connect();
 //Route Init
 const route = require('./routes/index');
