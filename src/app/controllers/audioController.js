@@ -44,6 +44,9 @@ class audioController{
             return res.json(response.data)
         } catch (error) {
             console.log("Come Here! ")
+            if(error.status == 404){
+                return res.status(404).json({error: "No Voice Detect"});
+            }
             return res.status(500).json(error);
         }
     }
