@@ -15,12 +15,21 @@ class authenticatedController{
             filename:req.file.originalname,
             contentType: req.file.mimetype
         });
-        let response
+        let response;
         try {
             const response1 =  await axios.post('https://062c6m3q-8000.asse.devtunnels.ms/micro-service/embedding', form, {headers: form.getHeaders()});
             response = response1
         } catch (error) {
-            return res.json({error: "Không phát hiện khuôn mặt người !"})
+            if(error.status == 404 ){
+                return res.status(404).json({error: "Không Phát Hiện Mặt Người"});
+            }
+            if(error.status == 415){
+                return res.status(415).json({error: "Gửi Sai Định Dạng Ảnh"});
+            }
+            else{
+                return res.status(400).json({error: error.message} )
+            }
+            
         }
         
 
@@ -45,10 +54,10 @@ class authenticatedController{
         ]);
 
         if (result.length === 0 || result[0].score < 0.65) {
-            return res.status(401).json({ error: "Không có khuôn mặt khớp" });
+            return res.status(401).json({ error: "Không có khuôn mặt khớp"});
         }
 
-        return res.json({matchedUser: result[0], similarity :  result[0].score})
+        return res.json({ similarity :  result[0].score, message: `Chào ông chủ ${result[0].user_name}`})
         
     };
 

@@ -6,10 +6,15 @@ const connectDB = async () => {
   if (isConnected) {
     return;
   }
+  try{
+    await mongoose.connect(process.env.MONGODB_URL);
+    isConnected = true;
+    console.log("Connected To DB !");
+  }
+  catch(error){
+    console.log("Failed Connect DB !", error);
+  }
 
-  await mongoose.connect(process.env.MONGODB_URL);
-  isConnected = true;
-  console.log("Connected To DB !");
 };
 
 module.exports = connectDB;
