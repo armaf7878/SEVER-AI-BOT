@@ -29,7 +29,7 @@ class audioController{
         console.log("Come Here! 1 ")
         try {
             console.log(form);
-            const response = await axios.post('http://127.0.0.1:8000/audio/speech-to-text', form, {headers: form.getHeaders()});
+            const response = await axios.post('https://062c6m3q-8000.asse.devtunnels.ms/audio/speech-to-text', form, {headers: form.getHeaders()});
             if(response){
                 await Conversation.updateOne(
                     {user_id: "6977872b97f49f6380b8c517"},
