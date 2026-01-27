@@ -7,7 +7,7 @@ class audioController{
             return res.status(400).json({error: "Audio Not Receive !"});
         }
         const audioBuffer = req.file.buffer;
-
+        console.log(audioBuffer)
         const form = new formdata();
         form.append("audio", audioBuffer, {
             filename: req.file.originalname,
