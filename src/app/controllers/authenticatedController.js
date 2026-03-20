@@ -17,7 +17,7 @@ class authenticatedController{
         });
         let response;
         try {
-            const response1 =  await axios.post('https://062c6m3q-8000.asse.devtunnels.ms/micro-service/embedding', form, {headers: form.getHeaders()});
+            const response1 =  await axios.post(process.env.MICRO_EMBEDDING, form, {headers: form.getHeaders()});
             response = response1
         } catch (error) {
             if(error.status == 404 ){
@@ -73,7 +73,7 @@ class authenticatedController{
             contentType: req.file.mimetype
         });
 
-        const response = await axios.post('https://062c6m3q-8000.asse.devtunnels.ms/micro-service/embedding', form, { headers: form.getHeaders()});
+        const response = await axios.post(process.env.MICRO_EMBEDDING, form, { headers: form.getHeaders()});
         
         const user = new User({
             user_name: "Hồ Công Hiếu",

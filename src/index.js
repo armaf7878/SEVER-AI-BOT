@@ -1,6 +1,6 @@
 const express = require('express');
 const app = express();
-// const port = 5000;
+const port = 5000;
 const dotenv = require('dotenv');
 
 //Env config
@@ -18,6 +18,6 @@ const route = require('./routes/index');
 route(app);
 
 app.get('/', (req,res) => res.json({text:"Sever Okay Not Like You !"}));
-// app.listen(port, () => console.log(`Server listening at  http://localhost:${port}`))
+app.listen(port, () => console.log(`Server listening at  http://localhost:${port}`))
 module.exports = app;
 

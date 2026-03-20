@@ -15,11 +15,14 @@ class audioController{
         });
         try{
             const old_conversation = await Conversation.findOne({user_id: "6977872b97f49f6380b8c517"})
+
             if(old_conversation){
                 const cleanConversation = old_conversation.conversation.map(m => ({
+
                     role: m.role,
                     content: m.content
                 }));
+                console.log("CLEAN COVERASATION:", cleanConversation);
                 form.append("conversation", JSON.stringify(cleanConversation))
             }
         }
@@ -29,7 +32,7 @@ class audioController{
         console.log("Come Here! 1 ")
         try {
             console.log(form);
-            const response = await axios.post('https://062c6m3q-8000.asse.devtunnels.ms/audio/speech-to-text', form, {headers: form.getHeaders()});
+            const response = await axios.post(process.env.MICRO_SPEECH, form, {headers: form.getHeaders()});
             if(response){
                 await Conversation.updateOne(
                     {user_id: "6977872b97f49f6380b8c517"},
