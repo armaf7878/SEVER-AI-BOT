@@ -18,5 +18,7 @@ const route = require('./routes/index');
 route(app);
 
 app.get('/', (req,res) => res.json({text:"Sever Okay Not Like You !"}));
+
+
 module.exports = app;
 

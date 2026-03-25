@@ -1,6 +1,9 @@
 const axios = require("axios");
 const formData = require('form-data');
 const User = require('../models/user');
+const jwt = require('jsonwebtoken');
+const dotenv = require('dotenv');
+dotenv.config();
 class authenticatedController{
     //[POST] - /authenticated/owner
     async login(req, res){
@@ -53,11 +56,16 @@ class authenticatedController{
             }
         ]);
 
-        if (result.length === 0 || result[0].score < 0.65) {
+        if (result.length === 0 || result[0].score < 0.75) {
             return res.status(401).json({ error: "Không có khuôn mặt khớp"});
         }
-
-        return res.json({ similarity :  result[0].score, message: `Chào ông chủ ${result[0].user_name}`})
+        const accessToken = jwt.sign({
+            id: result[0]._id
+        },
+            process.env.JWT_ACCESS_KEY,
+            {expiresIn: "10h"}
+        )
+        return res.json({ similarity :  result[0].score, message: `Chào ông chủ ${result[0].user_name}`, token: accessToken})
         
     };
 

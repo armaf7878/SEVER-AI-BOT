@@ -14,7 +14,7 @@ class audioController{
             contentType: req.file.mimetype
         });
         try{
-            const old_conversation = await Conversation.findOne({user_id: "6977872b97f49f6380b8c517"})
+            const old_conversation = await Conversation.findOne({user_id: req.user.id})
 
             if(old_conversation){
                 const cleanConversation = old_conversation.conversation.map(m => ({
@@ -35,14 +35,14 @@ class audioController{
             const response = await axios.post(process.env.MICRO_SPEECH, form, {headers: form.getHeaders()});
             if(response){
                 await Conversation.updateOne(
-                    {user_id: "6977872b97f49f6380b8c517"},
+                    {user_id: req.user.id},
                     {
                         $push:{
                             conversation:response.data.conversation
                         }
                     },
                     {upsert: true}
-                )
+                )   
             }
             return res.json(response.data)
         } catch (error) {
